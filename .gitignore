@@ -7,3 +7,6 @@
 !.env.example
 order-service/.postman/
 order-service/postman/globals/
+
+# Kong Data Plane certificate (never commit)
+kong/certs/
