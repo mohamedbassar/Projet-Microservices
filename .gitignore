@@ -1,0 +1,9 @@
+.idea/
+**/target/
+*.iml
+*.log
+.env
+.env.*
+!.env.example
+order-service/.postman/
+order-service/postman/globals/
