@@ -1,12 +1,17 @@
 # Kong Konnect configuration (decK) - replaces the Spring api-gateway
 # Apply with:  deck gateway sync kong/kong.yaml --konnect-control-plane-name ordersystem-cp
-# Secret read from env: DECK_JWT_SECRET (same Base64 value as JWT_SECRET)
+# Values read from env (decK only reads DECK_* variables):
+#   DECK_JWT_SECRET            same Base64 value as JWT_SECRET
+#   DECK_USER_SERVICE_URL      local: http://user-service:8084   Azure: http://user-service
+#   DECK_ORDER_SERVICE_URL     local: http://order-service:8081  Azure: http://order-service
+#   DECK_STOCK_SERVICE_URL     local: http://stock-service:8082  Azure: http://stock-service
+#   DECK_NOTIFICATION_SERVICE_URL  local: http://notification-service:8085  Azure: http://notification-service
 _format_version: "3.0"
 
 services:
   # ---------------- user-service ----------------
   - name: user-service
-    url: http://user-service:8084
+    url: ${{ env "DECK_USER_SERVICE_URL" }}
     routes:
       - name: auth-public            # login / register : no token
         paths: [/api/auth/login, /api/auth/register]
@@ -31,7 +36,7 @@ services:
 
   # ---------------- order-service ----------------
   - name: order-service
-    url: http://order-service:8081
+    url: ${{ env "DECK_ORDER_SERVICE_URL" }}
     routes:
       - name: orders
         paths: [/api/orders]
@@ -42,7 +47,7 @@ services:
 
   # ---------------- stock-service ----------------
   - name: stock-service
-    url: http://stock-service:8082
+    url: ${{ env "DECK_STOCK_SERVICE_URL" }}
     routes:
       - name: products
         paths: [/api/products]
@@ -53,7 +58,7 @@ services:
 
   # ---------------- notification-service ----------------
   - name: notification-service
-    url: http://notification-service:8085
+    url: ${{ env "DECK_NOTIFICATION_SERVICE_URL" }}
     routes:
       - name: notifications
         paths: [/api/notifications]
